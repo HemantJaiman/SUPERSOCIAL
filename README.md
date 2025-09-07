@@ -41,28 +41,31 @@ SuperSocial/
 ### Prerequisites
 
 - Node.js 18+
-- PostgreSQL 14+
-- Redis 6+
-- Docker & Docker Compose
+- Docker and Docker Compose
+- PowerShell (Windows)
 
 ### Development Setup
 
 1. **Set up environment:**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
+   ```powershell
+   # Environment is already configured in .env
    ```
 
 2. **Start infrastructure:**
-   ```bash
+   ```powershell
    docker-compose up -d
    ```
 
-3. **Install dependencies:**
-   ```bash
+3. **Run setup script (Recommended):**
+   ```powershell
+   .\setup-dev.ps1
+   ```
+
+   **Or install dependencies manually:**
+   ```powershell
    # Backend services
    cd backend/auth-service && npm install
-   cd ../chat-service && npm install
+   cd ../chat-service && npm install  
    cd ../feed-service && npm install
    cd ../media-service && npm install
    
@@ -70,25 +73,32 @@ SuperSocial/
    cd ../../web && npm install
    ```
 
-4. **Start services:**
-   ```bash
-   # Start all backend services (in separate terminals)
+4. **Start services (in separate terminals):**
+   ```powershell
+   # Terminal 1 - Auth Service
    cd backend/auth-service && npm run start:dev
+   
+   # Terminal 2 - Chat Service  
    cd backend/chat-service && npm run start:dev
+   
+   # Terminal 3 - Feed Service
    cd backend/feed-service && npm run start:dev
+   
+   # Terminal 4 - Media Service
    cd backend/media-service && npm run start:dev
    
-   # Start web frontend
+   # Terminal 5 - Web Frontend
    cd web && npm run dev
    ```
 
 5. **Access the application:**
    - Web App: http://localhost:3001
    - API Services: http://localhost:3001-3004
+   - MinIO Console: http://localhost:9001
 
 ### Production Deployment
 
-```bash
+```powershell
 # Build and deploy with Docker Compose
 docker-compose -f docker-compose.prod.yml up -d
 
